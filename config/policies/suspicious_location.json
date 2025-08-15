@@ -1,0 +1,32 @@
+{
+  "id": "suspicious_location",
+  "name": "Suspicious Location Access",
+  "description": "Detect login attempts from unusual locations",
+  "conditions": [
+    {
+      "field": "location_risk_score",
+      "operator": "RuleOperator.GREATER_THAN",
+      "value": 70,
+      "case_sensitive": true
+    },
+    {
+      "field": "location_change_distance_km",
+      "operator": "RuleOperator.GREATER_THAN",
+      "value": 1000,
+      "case_sensitive": true
+    }
+  ],
+  "actions": [
+    "PolicyAction.REQUIRE_MFA",
+    "PolicyAction.ALERT",
+    "PolicyAction.LOG"
+  ],
+  "priority": 3,
+  "enabled": true,
+  "threat_level": "ThreatLevel.MEDIUM",
+  "cooldown_seconds": 300,
+  "max_triggers_per_hour": 20,
+  "metadata": {},
+  "created_at": "2025-08-10T05:27:31.172642+00:00",
+  "updated_at": "2025-08-10T05:27:31.172642+00:00"
+}

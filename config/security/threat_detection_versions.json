@@ -1,0 +1,11 @@
+[
+  {
+    "version": "v1",
+    "timestamp": "2025-08-10 05:27:31.166213+00:00",
+    "config_hash": "300a752e2de5f119ff8453c6f6c1f7cce6c34cce7209db2e8789d6cf6b20df7b",
+    "change_type": "ConfigChangeType.CREATE",
+    "changed_by": null,
+    "description": null,
+    "rollback_target": null
+  }
+]

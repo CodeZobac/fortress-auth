@@ -1,0 +1,13 @@
+{
+  "enable_ml": true,
+  "risk_threshold": 70,
+  "auto_response": true,
+  "intelligence_feeds": [
+    "abuse_ch",
+    "malware_domains"
+  ],
+  "behavioral_analysis": true,
+  "device_fingerprinting": true,
+  "anomaly_detection": true,
+  "correlation_window_minutes": 60
+}

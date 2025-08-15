@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "retention_days": 365,
+  "tamper_proof": true,
+  "real_time_alerts": true,
+  "log_level": "INFO",
+  "sensitive_data_masking": true,
+  "correlation_enabled": true,
+  "export_formats": [
+    "json",
+    "csv"
+  ]
+}

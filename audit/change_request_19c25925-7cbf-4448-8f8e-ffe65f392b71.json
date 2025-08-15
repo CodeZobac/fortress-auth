@@ -1,0 +1,39 @@
+{
+  "id": "19c25925-7cbf-4448-8f8e-ffe65f392b71",
+  "timestamp": "2025-08-10T05:25:04.071831+00:00",
+  "requested_by": "test_user",
+  "resource_type": "configuration",
+  "resource_id": "rate_limiting",
+  "change_type": "update",
+  "current_state": {
+    "login_attempts": 5,
+    "reset_attempts": 3,
+    "window_minutes": 15,
+    "lockout_minutes": 30,
+    "progressive_delay": true,
+    "max_delay_seconds": 300,
+    "ip_whitelist": [],
+    "adaptive_threshold": true
+  },
+  "proposed_state": {
+    "login_attempts": 3,
+    "reset_attempts": 3,
+    "window_minutes": 15,
+    "lockout_minutes": 30,
+    "progressive_delay": true,
+    "max_delay_seconds": 300,
+    "ip_whitelist": [],
+    "adaptive_threshold": true
+  },
+  "justification": "Increase security by reducing allowed login attempts",
+  "approval_required": false,
+  "approved": true,
+  "approved_by": "security_admin",
+  "approved_at": "2025-08-10T05:25:04.072355+00:00",
+  "applied": true,
+  "applied_at": "2025-08-10T05:25:04.072900+00:00",
+  "rejected": false,
+  "rejected_by": null,
+  "rejected_at": null,
+  "rejection_reason": null
+}

@@ -1,0 +1,38 @@
+{
+  "id": "session_hijacking_detection",
+  "name": "Session Hijacking Detection",
+  "description": "Detect potential session hijacking attempts",
+  "conditions": [
+    {
+      "field": "ip_change_suspicious",
+      "operator": "RuleOperator.EQUALS",
+      "value": true,
+      "case_sensitive": true
+    },
+    {
+      "field": "user_agent_change",
+      "operator": "RuleOperator.EQUALS",
+      "value": true,
+      "case_sensitive": true
+    },
+    {
+      "field": "session_age_minutes",
+      "operator": "RuleOperator.LESS_THAN",
+      "value": 30,
+      "case_sensitive": true
+    }
+  ],
+  "actions": [
+    "PolicyAction.DENY",
+    "PolicyAction.REQUIRE_MFA",
+    "PolicyAction.ALERT"
+  ],
+  "priority": 1,
+  "enabled": true,
+  "threat_level": "ThreatLevel.HIGH",
+  "cooldown_seconds": 900,
+  "max_triggers_per_hour": 10,
+  "metadata": {},
+  "created_at": "2025-08-10T05:27:31.172643+00:00",
+  "updated_at": "2025-08-10T05:27:31.172643+00:00"
+}

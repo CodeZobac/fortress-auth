@@ -1,0 +1,10 @@
+{
+  "login_attempts": 5,
+  "reset_attempts": 3,
+  "window_minutes": 15,
+  "lockout_minutes": 30,
+  "progressive_delay": true,
+  "max_delay_seconds": 300,
+  "ip_whitelist": [],
+  "adaptive_threshold": true
+}

@@ -1,0 +1,9 @@
+{
+  "algorithm": "AES-256-GCM",
+  "key_rotation_days": 30,
+  "argon2_memory": 65536,
+  "argon2_time": 3,
+  "argon2_parallelism": 4,
+  "jwt_algorithm": "RS256",
+  "jwt_key_size": 2048
+}

@@ -1,0 +1,26 @@
+{
+  "id": "high_threat_score",
+  "name": "High Threat Score Response",
+  "description": "Respond to high overall threat scores",
+  "conditions": [
+    {
+      "field": "threat_score",
+      "operator": "RuleOperator.GREATER_EQUAL",
+      "value": 90,
+      "case_sensitive": true
+    }
+  ],
+  "actions": [
+    "PolicyAction.DENY",
+    "PolicyAction.ALERT",
+    "PolicyAction.QUARANTINE"
+  ],
+  "priority": 0,
+  "enabled": true,
+  "threat_level": "ThreatLevel.CRITICAL",
+  "cooldown_seconds": 0,
+  "max_triggers_per_hour": 1000,
+  "metadata": {},
+  "created_at": "2025-08-10T05:27:31.172643+00:00",
+  "updated_at": "2025-08-10T05:27:31.172643+00:00"
+}

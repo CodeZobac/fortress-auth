@@ -1,0 +1,294 @@
+{
+  "test_suite": "Security Configuration Management",
+  "start_time": "2025-08-10T05:12:49.844030+00:00",
+  "end_time": "2025-08-10T05:12:52.176366+00:00",
+  "duration_seconds": 2.332336,
+  "component_results": {
+    "configuration_service": {
+      "test_name": "Security Configuration Service",
+      "tests": [
+        {
+          "name": "Get Service Info",
+          "passed": true,
+          "details": {
+            "cache_ttl_seconds": 300,
+            "cached_configs": 0,
+            "cache_valid": false,
+            "default_configs": [
+              "password_policy",
+              "rate_limiting",
+              "session_security",
+              "threat_detection",
+              "encryption_settings",
+              "audit_settings"
+            ],
+            "encryption_enabled": true,
+            "validation_enabled": true,
+            "status": "operational"
+          }
+        },
+        {
+          "name": "Set and Get Configuration",
+          "passed": false,
+          "error": "Database error: Database error: {'message': 'insert or update on table \"auth_security_config\" violates foreign key constraint \"auth_security_config_updated_by_fkey\"', 'code': '23503', 'hint': None, 'details': 'Key (updated_by)=(526137e1-1dbe-465d-b320-9f72714a00b1) is not present in table \"users\".'}"
+        },
+        {
+          "name": "Get All Configurations",
+          "passed": true,
+          "details": {
+            "config_count": 6,
+            "config_keys": [
+              "password_policy",
+              "rate_limiting",
+              "session_security",
+              "threat_detection",
+              "encryption_settings",
+              "audit_settings"
+            ]
+          }
+        },
+        {
+          "name": "Cache Functionality",
+          "passed": true,
+          "details": {
+            "cache_count": 6
+          }
+        }
+      ],
+      "passed": 3,
+      "failed": 1
+    },
+    "policy_engine": {
+      "test_name": "Security Policy Engine",
+      "tests": [
+        {
+          "name": "Load Policies",
+          "passed": true,
+          "details": {
+            "policy_count": 6,
+            "policy_ids": [
+              "critical_threat_escalation",
+              "admin_endpoint_access",
+              "high_threat_score",
+              "multiple_failed_logins",
+              "suspicious_ip_pattern",
+              "unusual_geolocation"
+            ]
+          }
+        },
+        {
+          "name": "Policy Evaluation",
+          "passed": true,
+          "details": {
+            "result_count": 2,
+            "has_primary_action": true,
+            "primary_action": "require_mfa",
+            "triggered_rules": [
+              "admin_endpoint_access",
+              "high_threat_score"
+            ]
+          }
+        },
+        {
+          "name": "Add Custom Policy Rule",
+          "passed": false,
+          "error": "Rule addition failed: Database error: Database error: {'message': 'insert or update on table \"auth_security_config\" violates foreign key constraint \"auth_security_config_updated_by_fkey\"', 'code': '23503', 'hint': None, 'details': 'Key (updated_by)=(8e251fac-e338-4556-996e-9baffbfdea31) is not present in table \"users\".'}"
+        },
+        {
+          "name": "Engine Status",
+          "passed": true,
+          "details": {
+            "status": "operational",
+            "total_policies": 6,
+            "enabled_policies": 6,
+            "builtin_policies": 6,
+            "cache_valid": true,
+            "cache_ttl_seconds": 60,
+            "last_cache_update": "2025-08-10T05:12:50.658150+00:00",
+            "policy_actions": [
+              "allow",
+              "deny",
+              "challenge",
+              "rate_limit",
+              "block_ip",
+              "require_mfa",
+              "escalate",
+              "log_only"
+            ],
+            "policy_severities": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          }
+        },
+        {
+          "name": "Hot Reload Policies",
+          "passed": true,
+          "details": {
+            "reload_success": true
+          }
+        }
+      ],
+      "passed": 4,
+      "failed": 1
+    },
+    "configuration_validator": {
+      "test_name": "Security Configuration Validator",
+      "tests": [
+        {
+          "name": "Schema Validation",
+          "passed": true,
+          "details": {
+            "config_key": "password_policy",
+            "valid": true,
+            "message": "Configuration passed schema validation",
+            "severity": "info"
+          }
+        },
+        {
+          "name": "Business Logic Validation",
+          "passed": true,
+          "details": {
+            "result_count": 1,
+            "results": [
+              {
+                "valid": true,
+                "severity": "info",
+                "message": "Configuration passed business logic validation"
+              }
+            ]
+          }
+        },
+        {
+          "name": "Run Test Suite",
+          "passed": false,
+          "details": {
+            "total_tests": 8,
+            "passed": 4,
+            "failed": 4,
+            "success_rate": 0.5
+          }
+        },
+        {
+          "name": "Validate All Configurations",
+          "passed": true,
+          "details": {
+            "config_count": 6,
+            "validated_configs": [
+              "password_policy",
+              "rate_limiting",
+              "session_security",
+              "threat_detection",
+              "encryption_settings",
+              "audit_settings"
+            ]
+          }
+        },
+        {
+          "name": "Validator Status",
+          "passed": true,
+          "details": {
+            "status": "operational",
+            "schemas_loaded": 7,
+            "test_cases_loaded": 8,
+            "supported_config_keys": [
+              "password_policy",
+              "rate_limiting",
+              "session_security",
+              "threat_detection",
+              "encryption_settings",
+              "audit_settings",
+              "security_policies"
+            ],
+            "validation_features": [
+              "schema_validation",
+              "business_logic_validation",
+              "automated_testing",
+              "compliance_checking"
+            ],
+            "last_check": "2025-08-10T05:12:51.178735+00:00"
+          }
+        }
+      ],
+      "passed": 4,
+      "failed": 1
+    },
+    "configuration_versioning": {
+      "test_name": "Security Configuration Versioning",
+      "tests": [
+        {
+          "name": "Create Version",
+          "passed": false,
+          "error": "Version creation failed: Database error: Database error: {'message': 'insert or update on table \"auth_security_config\" violates foreign key constraint \"auth_security_config_updated_by_fkey\"', 'code': '23503', 'hint': None, 'details': 'Key (updated_by)=(ca494338-7be3-4dd9-a48e-ffa79f93dbd3) is not present in table \"users\".'}"
+        },
+        {
+          "name": "Get Versions",
+          "passed": false,
+          "details": {
+            "version_count": 0,
+            "version_numbers": []
+          }
+        },
+        {
+          "name": "Version Comparison",
+          "passed": false,
+          "error": "Version creation failed: Database error: Database error: {'message': 'insert or update on table \"auth_security_config\" violates foreign key constraint \"auth_security_config_updated_by_fkey\"', 'code': '23503', 'hint': None, 'details': 'Key (updated_by)=(ca494338-7be3-4dd9-a48e-ffa79f93dbd3) is not present in table \"users\".'}"
+        },
+        {
+          "name": "Create Rollback Plan",
+          "passed": false,
+          "error": "Rollback plan creation failed: No versions found for test_versioned_config"
+        },
+        {
+          "name": "Version Statistics",
+          "passed": false,
+          "details": {
+            "config_key": "test_versioned_config",
+            "total_versions": 0,
+            "active_versions": 0,
+            "archived_versions": 0,
+            "latest_version": 0,
+            "oldest_version": 0,
+            "latest_update": null,
+            "version_creators": []
+          }
+        },
+        {
+          "name": "Versioning Status",
+          "passed": true,
+          "details": {
+            "status": "operational",
+            "max_versions_per_config": 50,
+            "total_configurations": 0,
+            "total_versions": 0,
+            "features": [
+              "automatic_versioning",
+              "rollback_planning",
+              "version_comparison",
+              "integrity_checking",
+              "audit_logging"
+            ],
+            "supported_operations": [
+              "create_version",
+              "get_versions",
+              "compare_versions",
+              "rollback_execution",
+              "version_archival"
+            ],
+            "last_check": "2025-08-10T05:12:52.176322+00:00"
+          }
+        }
+      ],
+      "passed": 1,
+      "failed": 5
+    }
+  },
+  "summary": {
+    "total_tests": 20,
+    "total_passed": 12,
+    "total_failed": 8,
+    "success_rate": 0.6
+  }
+}

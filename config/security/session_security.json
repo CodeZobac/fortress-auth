@@ -1,0 +1,10 @@
+{
+  "max_concurrent": 3,
+  "access_token_minutes": 15,
+  "refresh_token_days": 7,
+  "rotation_enabled": true,
+  "device_binding": true,
+  "ip_validation": true,
+  "geolocation_check": true,
+  "suspicious_activity_threshold": 70
+}
